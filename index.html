@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Key System</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        .step { display: none; }
+        .step.active { display: block; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 15px; width: 100%; }
+        button:disabled { background: #ccc; }
+        input { width: 90%; padding: 10px; margin-top: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .key-box { background: #e9ecef; padding: 15px; font-weight: bold; font-family: monospace; border: 2px dashed #007bff; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="step1" class="step active">
+        <h2>Langkah 1</h2>
+        <p>Verifikasi Keamanan</p>
+        <button onclick="nextStep(2)">Verifikasi hCipta</button>
+    </div>
+
+    <div id="step2" class="step">
+        <h2>Langkah 2</h2>
+        <p id="question-text"></p>
+        <input type="text" id="answer-input" placeholder="Jawaban Anda...">
+        <button onclick="checkAnswer()">Jawab</button>
+        <p><small id="progress">Soal 1 dari 6</small></p>
+    </div>
+
+    <div id="step3" class="step">
+        <h2>Langkah 3</h2>
+        <p>Bergabung dengan saluran WA kami untuk mengambil key.</p>
+        <a href="https://whatsapp.com/channel/0029Vb7bijDIN9ilwBtLDc1S" target="_blank">
+            <button onclick="enableFinal()">Join Channel WA</button>
+        </a>
+        <button id="final-btn" onclick="nextStep(4)" disabled style="margin-top: 10px; background: #28a745;">Ambil Key</button>
+    </div>
+
+    <div id="step4" class="step">
+        <h2>Selesai!</h2>
+        <p>Berikut adalah key Anda:</p>
+        <div class="key-box">FREEZE_1245468201</div>
+        <p>Simpan key ini baik-baik.</p>
+    </div>
+</div>
+
+<script>
+    let currentQuiz = 0;
+    const quizes = [
+        { q: "MTK: 15 + 25?", a: "40" },
+        { q: "MTK: 7 x 8?", a: "56" },
+        { q: "Pancasila: Lambang sila ke-3?", a: "pohon beringin" },
+        { q: "Pancasila: Sila ke-1 adalah Ketuhanan Yang Maha...?", a: "esa" },
+        { q: "B. Indo: Persamaan kata 'Giat'?", a: "rajin" },
+        { q: "B. Indo: Lawan kata 'Besar'?", a: "kecil" }
+    ];
+
+    function nextStep(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        if(step === 2) loadQuiz();
+    }
+
+    function loadQuiz() {
+        document.getElementById('question-text').innerText = quizes[currentQuiz].q;
+        document.getElementById('progress').innerText = `Soal ${currentQuiz + 1} dari 6`;
+        document.getElementById('answer-input').value = "";
+    }
+
+    function checkAnswer() {
+        const userAns = document.getElementById('answer-input').value.toLowerCase().trim();
+        if(userAns === quizes[currentQuiz].a) {
+            currentQuiz++;
+            if(currentQuiz < quizes.length) {
+                loadQuiz();
+            } else {
+                nextStep(3);
+            }
+        } else {
+            alert("Jawaban salah! Coba lagi.");
+        }
+    }
+
+    function enableFinal() {
+        setTimeout(() => {
+            document.getElementById('final-btn').disabled = false;
+        }, 3000); // Tombol aktif setelah 3 detik klik link WA
+    }
+</script>
+
+</body>
+</html>
